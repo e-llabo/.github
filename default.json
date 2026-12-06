@@ -50,12 +50,11 @@
     "minimumReleaseAge": null
   },
   "lockFileMaintenance": {
-    "description": "One lock file refresh a week, in the weekly window: it is what moves vulnerable indirect packages, which no update PR touches. The package manager only resolves releases at least 3 days old.",
+    "description": "One lock file refresh a week, in the weekly window: it is what moves vulnerable indirect packages, which no update PR touches. A rule in grouping.json creates it right after the weekly PR and before any major (Renovate sorts a lock file refresh last otherwise). It carries no minimumReleaseAge on purpose: a refresh has no release date, so Renovate's stability check would stay pending forever, and Renovate passes no age to the package manager. The age guard for a refresh is the package manager's own setting in the repository (pnpm: minimumReleaseAge in pnpm-workspace.yaml).",
     "enabled": true,
     "schedule": [
       "* 0-5 * * 1"
-    ],
-    "minimumReleaseAge": "3 days"
+    ]
   },
   "osvVulnerabilityAlerts": true,
   "helmfile": {
@@ -266,7 +265,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Platform Helm charts: non-major updates in one monthly PR. Majors are left out on purpose so each opens its own PR at the next run (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Platform Helm charts: non-major updates in one monthly PR. Majors are left out on purpose so each opens its own PR in the weekly window (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "helmfile",
         "helmv3"
@@ -295,7 +294,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Images pinned in Helm values: non-major updates join the monthly platform helm charts PR; each major opens its own PR at the next run. Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Images pinned in Helm values: non-major updates join the monthly platform helm charts PR; each major opens its own PR in the weekly window. Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "helm-values"
       ],
@@ -315,7 +314,7 @@
       ]
     },
     {
-      "description": "Terraform providers: non-major updates in one monthly PR; the lock file hashes are regenerated with it. Each major opens its own PR at the next run. Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Terraform providers: non-major updates in one monthly PR; the lock file hashes are regenerated with it. Each major opens its own PR in the weekly window. Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "terraform"
       ],
@@ -364,7 +363,7 @@
         "minor"
       ],
       "dependencyDashboardApproval": true,
-      "description": "A new Kubernetes minor must match the clusters' OKE version, so it waits on the Dependency Dashboard until a human requests it, then opens as its own PR at the next run, like a major (the version scheme makes a Kubernetes minor this package's minor). Build bumps within a minor open normally, in the monthly group.",
+      "description": "A new Kubernetes minor must match the clusters' OKE version, so it waits on the Dependency Dashboard until a human requests it, then opens as its own PR at the next run (the version scheme makes a Kubernetes minor this package's minor). Build bumps within a minor open normally, in the monthly group.",
       "groupName": null,
       "schedule": [
         "at any time"
@@ -395,7 +394,7 @@
       ]
     },
     {
-      "description": "Non-major bumps of the manually checksummed tool pins share one weekly PR, so the checksum work is done in one sitting. Each major opens its own PR at the next run.",
+      "description": "Non-major bumps of the manually checksummed tool pins share one weekly PR, so the checksum work is done in one sitting. Each major opens its own PR in the weekly window.",
       "matchDepNames": [
         "kubectl",
         "helm",

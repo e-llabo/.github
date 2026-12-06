@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Keep Renovate's PR count low and readable, for every e-llabo repository (inherited org-wide through github>e-llabo/.github): one weekly PR per repo for all non-major updates, every major update as its OWN PR (developer decision 2026-09-25) opened in the same weekly window (owner decision 2026-12-06; before, a major opened at any time and the majors filled the limit of 5 open PRs before the weekly PR was created), at most 5 open Renovate PRs per repo. Renovate creates the smaller update first and prPriority puts the weekly PR ahead, so a major never takes its place. Security fixes are not grouped, not scheduled and not counted against the PR limits (vulnerabilityAlerts in default.json). npm releases wait 3 days before they are proposed. Packages whose majors must move together share one major PR: Renovate's monorepo and recommended groups from config:recommended (react + react-dom, upload/download-artifact) and the ecosystem groups at the end of packageRules. A repository adds none of these; it only holds back a version when a real constraint of its own requires it.",
+  "description": "Keep Renovate's PR count low and readable, for every e-llabo repository (inherited org-wide through github>e-llabo/.github): one weekly PR per repo for all non-major updates, every major update as its OWN PR (developer decision 2026-09-25) opened in the same weekly window (owner decision 2026-12-06; before, a major opened at any time and the majors filled the limit of 5 open PRs before the weekly PR was created), at most 5 open Renovate PRs per repo. Within one run prPriority creates the weekly PR, then the lock file refresh, before any major. A major left open from an earlier week still counts toward the 5, so majors that nobody merges or closes can still hold the weekly PR back. Security fixes are not grouped, not scheduled and not counted against the PR limits (vulnerabilityAlerts in default.json). npm releases wait 3 days before they are proposed. Packages whose majors must move together share one major PR: Renovate's monorepo and recommended groups from config:recommended (react + react-dom, upload/download-artifact) and the ecosystem groups at the end of packageRules. A repository adds none of these; it only holds back a version when a real constraint of its own requires it.",
   "extends": [
     "security:minimumReleaseAgeNpm"
   ],
@@ -25,6 +25,13 @@
       ],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major",
+      "prPriority": 1
+    },
+    {
+      "description": "The weekly lock file refresh (lockFileMaintenance in default.json) is created right after the weekly PR and before any major: Renovate sorts a lock file refresh last, after every waiting major, and prPriority is only accepted in packageRules.",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
       "prPriority": 1
     },
     {
