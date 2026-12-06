@@ -38,11 +38,24 @@
     "custom.regex"
   ],
   "vulnerabilityAlerts": {
+    "description": "A security fix opens at once: on no schedule and with no release-age wait (Renovate's defaults, written out so nobody has to look them up). It is not grouped and does not count against the PR limits. The package manager's own minimum release age, where a repository sets one, still applies.",
     "enabled": true,
     "labels": [
       "dependencies",
       "security"
-    ]
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "description": "One lock file refresh a week, in the weekly window: it is what moves vulnerable indirect packages, which no update PR touches. The package manager only resolves releases at least 3 days old.",
+    "enabled": true,
+    "schedule": [
+      "* 0-5 * * 1"
+    ],
+    "minimumReleaseAge": "3 days"
   },
   "osvVulnerabilityAlerts": true,
   "helmfile": {
