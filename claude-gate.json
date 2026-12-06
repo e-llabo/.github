@@ -12,5 +12,11 @@
       "automergeType": "pr",
       "platformAutomerge": true
     }
-  ]
+  ],
+  "lockFileMaintenance": {
+    "description": "The weekly lock file refresh auto-merges after the gate's approval too. It needs its own entry: a refresh has no package name, so the rule above does not match it. No minimumReleaseAge here, for the reason given in default.json.",
+    "automerge": true,
+    "automergeType": "pr",
+    "platformAutomerge": true
+  }
 }
