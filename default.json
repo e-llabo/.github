@@ -419,6 +419,32 @@
       ],
       "groupName": "tool pins (manual checksum)",
       "groupSlug": "tool-pins"
+    },
+    {
+      "description": "Keep the Update column in the PR body. config:recommended extends mergeConfidence:age-confidence-badges, whose rule for these datasources replaces the columns with Package, Change, Age and Confidence, and the Renovate gate reads the Update column to tell a small update from a major (no column: every such PR takes the Claude review). Same match, Renovate's default columns plus the two badges; Renovate leaves an empty column out.",
+      "matchDatasources": [
+        "go",
+        "maven",
+        "npm",
+        "nuget",
+        "packagist",
+        "pypi",
+        "rubygems"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor",
+        "major"
+      ],
+      "prBodyColumns": [
+        "Package",
+        "Type",
+        "Update",
+        "Change",
+        "Pending",
+        "Age",
+        "Confidence"
+      ]
     }
   ]
 }
