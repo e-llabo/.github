@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Keep Renovate's PR count low and readable, for every e-llabo repository (inherited org-wide through github>e-llabo/.github): one weekly PR per repo for all non-major updates, every major update as its OWN PR (developer decision 2026-09-25) opened in the same weekly window (owner decision 2026-12-06; before, a major opened at any time and the majors filled the limit of 5 open PRs before the weekly PR was created), at most 5 open Renovate PRs per repo. Within one run prPriority creates the weekly PR, then the lock file refresh, before any major. A major left open from an earlier week still counts toward the 5, so majors that nobody merges or closes can still hold the weekly PR back. Security fixes are not grouped, not scheduled and not counted against the PR limits (vulnerabilityAlerts in default.json). npm releases wait 3 days before they are proposed. Packages whose majors must move together share one major PR: Renovate's monorepo and recommended groups from config:recommended (react + react-dom, upload/download-artifact) and the ecosystem groups at the end of packageRules. A repository adds none of these; it only holds back a version when a real constraint of its own requires it.",
+  "description": "Keep Renovate's PR count low and readable, for every e-llabo repository (inherited org-wide through github>e-llabo/.github): one weekly PR per repo for all non-major updates, every major update as its OWN PR (developer decision 2026-09-25) opened in the same weekly window (owner decision 2026-12-06; before, a major opened at any time and the majors filled the limit of 5 open PRs before the weekly PR was created), at most 5 open Renovate PRs per repo, not counting the weekly PR and the lock file refresh: their rules set prConcurrentLimit to 0 (no limit; Renovate takes the limit of a branch from its own updates, and one update with 0 lifts it for the whole branch), so majors that wait for a person never hold them back. The 0 of the weekly rule stays on a non-major update that a later rule moves out of the weekly PR, so every such rule of this preset sets prConcurrentLimit back to 5 (firebase here; the monthly helm and terraform groups, the tool pins group and the cluster-autoscaler minors in default.json), and a repository's own rule that does the same sets 5 too when its PR must count. Within one run prPriority creates the weekly PR, then the lock file refresh, before any major. Security fixes are not grouped, not scheduled and not counted against the PR limits (vulnerabilityAlerts in default.json). npm releases wait 3 days before they are proposed. Packages whose majors must move together share one major PR: Renovate's monorepo and recommended groups from config:recommended (react + react-dom, upload/download-artifact) and the ecosystem groups at the end of packageRules. A repository adds none of these; it only holds back a version when a real constraint of its own requires it.",
   "extends": [
     "security:minimumReleaseAgeNpm"
   ],
@@ -13,7 +13,7 @@
   ],
   "packageRules": [
     {
-      "description": "Every minor, patch, digest and pin update in ONE weekly PR per repository. A superset of group:allNonMajor, which covers minor and patch only. Lock file maintenance and replacements are never grouped by Renovate, so they are not listed. The weekly window is 6 hours because the Mend app runs each repository only every ~4 hours. prPriority creates this PR before any waiting major when the concurrent limit is reached.",
+      "description": "Every minor, patch, digest and pin update in ONE weekly PR per repository. A superset of group:allNonMajor, which covers minor and patch only. Lock file maintenance and replacements are never grouped by Renovate, so they are not listed. The weekly window is 6 hours because the Mend app runs each repository only every ~4 hours. prPriority creates this PR before any waiting major, and prConcurrentLimit 0 keeps the open PRs of earlier weeks from holding it back.",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -25,17 +25,19 @@
       ],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major",
-      "prPriority": 1
+      "prPriority": 1,
+      "prConcurrentLimit": 0
     },
     {
-      "description": "The weekly lock file refresh (lockFileMaintenance in default.json) is created right after the weekly PR and before any major: Renovate sorts a lock file refresh last, after every waiting major, and prPriority is only accepted in packageRules.",
+      "description": "The weekly lock file refresh (lockFileMaintenance in default.json) is created right after the weekly PR and before any major: Renovate sorts a lock file refresh last, after every waiting major, and prPriority is only accepted in packageRules. prConcurrentLimit 0: the open PRs of earlier weeks do not hold it back either.",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
-      "prPriority": 1
+      "prPriority": 1,
+      "prConcurrentLimit": 0
     },
     {
-      "description": "FlutterFire plugins depend on each other's major version (firebase_analytics 13 needs firebase_core 5), so every update moves them in one PR. separateMajorMinor is off because the 0.x plugins count their minors as majors and would split the group.",
+      "description": "FlutterFire plugins depend on each other's major version (firebase_analytics 13 needs firebase_core 5), so every update moves them in one PR. separateMajorMinor is off because the 0.x plugins count their minors as majors and would split the group. prConcurrentLimit 5: this PR can carry a major, so it counts like one (the weekly rule above gave its non-major updates 0).",
       "matchManagers": [
         "pub"
       ],
@@ -44,7 +46,8 @@
       ],
       "groupName": "firebase",
       "groupSlug": "firebase",
-      "separateMajorMinor": false
+      "separateMajorMinor": false,
+      "prConcurrentLimit": 5
     },
     {
       "description": "The Node.js runtime and its type definitions: a major of the runtime without @types/node (or the reverse) fails type checking, so their majors share one PR. Minor and patch updates join the weekly PR.",

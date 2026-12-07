@@ -287,6 +287,7 @@
         "replacement"
       ],
       "groupName": "platform helm charts",
+      "prConcurrentLimit": 5,
       "schedule": [
         "* 0-5 1 * *"
       ]
@@ -315,6 +316,7 @@
         "replacement"
       ],
       "groupName": "platform helm charts",
+      "prConcurrentLimit": 5,
       "schedule": [
         "* 0-5 1 * *"
       ]
@@ -339,6 +341,7 @@
         "replacement"
       ],
       "groupName": "terraform providers",
+      "prConcurrentLimit": 5,
       "schedule": [
         "* 0-5 1 * *"
       ]
@@ -371,6 +374,7 @@
       "dependencyDashboardApproval": true,
       "description": "A new Kubernetes minor must match the clusters' OKE version, so it waits on the Dependency Dashboard until a human requests it, then opens as its own PR at the next run (the version scheme makes a Kubernetes minor this package's minor). Build bumps within a minor open normally, in the monthly group.",
       "groupName": null,
+      "prConcurrentLimit": 5,
       "schedule": [
         "at any time"
       ]
@@ -424,7 +428,8 @@
         "bump"
       ],
       "groupName": "tool pins (manual checksum)",
-      "groupSlug": "tool-pins"
+      "groupSlug": "tool-pins",
+      "prConcurrentLimit": 5
     },
     {
       "description": "Keep the Update column in the PR body. config:recommended extends mergeConfidence:age-confidence-badges, whose rule for these datasources replaces the columns with Package, Change, Age and Confidence, and the Renovate gate reads the Update column to tell a small update from a major (no column: every such PR takes the Claude review). Same match, Renovate's default columns plus the two badges; Renovate leaves an empty column out.",
