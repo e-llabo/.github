@@ -56,6 +56,12 @@
       "* 0-5 * * 1"
     ]
   },
+  "terraform": {
+    "lockFileMaintenance": {
+      "description": "No lock file refresh for Terraform. A refresh takes every locked provider to the newest version its constraint allows with no release-age wait, in repositories that apply on merge; the providers the code declares in required_providers are already updated by the monthly terraform providers PR, after that wait. The cost: a provider that is locked only because a remote module needs it, or a resource implies it with no required_providers entry, is no longer moved by Renovate. Declare such a provider in required_providers, or turn the refresh back on in that repository's own renovate.json.",
+      "enabled": false
+    }
+  },
   "osvVulnerabilityAlerts": true,
   "helmfile": {
     "managerFilePatterns": [
