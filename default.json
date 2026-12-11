@@ -268,13 +268,6 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Node.js follows its LTS lines only: even majors. Renovate's node versioning (config:recommended, and actions/setup-node) already proposes a major only once it reaches its LTS date; this rule also keeps odd majors out where another versioning applies.",
-      "matchDepNames": [
-        "node"
-      ],
-      "allowedVersions": "/^v?\\d*[02468](\\.|-|$)/"
-    },
-    {
       "description": "Callers pin aube-workflows to its moving major tag on purpose (the tag is the release); never replace it with a digest.",
       "matchManagers": [
         "github-actions"
