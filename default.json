@@ -30,6 +30,7 @@
     "pip_requirements",
     "pep621",
     "pub",
+    "fvm",
     "npm",
     "composer",
     "docker-compose",
@@ -239,7 +240,7 @@
   ],
   "packageRules": [
     {
-      "description": "MySQL stays on the 8.4 LTS track. Renovate cannot tell Innovation releases (9.x, 26.x) from LTS ones, so it proposed 9.6 -> 26.10 as an ordinary major; pin the track by name.",
+      "description": "MySQL follows its LTS lines only (8.4 now, 9.7 next): Renovate cannot tell Innovation releases (9.x, 26.x) from LTS ones, so the lines are named. Add the next LTS line here when MySQL announces it.",
       "matchDatasources": [
         "docker"
       ],
@@ -248,7 +249,23 @@
         "docker.io/library/mysql",
         "library/mysql"
       ],
-      "allowedVersions": "/^8\\.4(\\.\\d+)?$/"
+      "allowedVersions": "/^(8\\.4|9\\.7)(\\.\\d+)?$/"
+    },
+    {
+      "description": "The local and integration-test MySQL must match the RDS engine of dev, stg and prod: a move to the next LTS line lands together with the RDS engine upgrade, never alone. It waits on the Dependency Dashboard until a person ticks it as part of that upgrade.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "mysql",
+        "docker.io/library/mysql",
+        "library/mysql"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Callers pin aube-workflows to its moving major tag on purpose (the tag is the release); never replace it with a digest.",
@@ -345,16 +362,6 @@
       "schedule": [
         "* 0-5 1 * *"
       ]
-    },
-    {
-      "description": "Helm 4 is a separate decision (aube-platform platform-cd).",
-      "matchDepNames": [
-        "helm"
-      ],
-      "matchDatasources": [
-        "github-releases"
-      ],
-      "allowedVersions": "<4"
     },
     {
       "description": "The OCI cluster-autoscaler tag is <kubernetes version>-<build> and must match the cluster's Kubernetes minor.",
