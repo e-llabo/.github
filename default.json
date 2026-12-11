@@ -268,21 +268,11 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Node.js follows its LTS lines only: even majors, each proposed once it is about six months old, which is when it becomes LTS. Odd majors never are.",
+      "description": "Node.js follows its LTS lines only: even majors. Renovate's node versioning (config:recommended, and actions/setup-node) already proposes a major only once it reaches its LTS date; this rule also keeps odd majors out where another versioning applies.",
       "matchDepNames": [
         "node"
       ],
       "allowedVersions": "/^v?\\d*[02468](\\.|-|$)/"
-    },
-    {
-      "description": "A new Node.js major waits until it becomes LTS (about six months after its release).",
-      "matchDepNames": [
-        "node"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "minimumReleaseAge": "180 days"
     },
     {
       "description": "Callers pin aube-workflows to its moving major tag on purpose (the tag is the release); never replace it with a digest.",
