@@ -252,7 +252,7 @@
       "allowedVersions": "/^(8\\.4|9\\.7)(\\.\\d+)?$/"
     },
     {
-      "description": "The local and integration-test MySQL must match the RDS engine of dev, stg and prod: a move to the next LTS line lands together with the RDS engine upgrade, never alone. It waits on the Dependency Dashboard until a person ticks it as part of that upgrade.",
+      "description": "The local and integration-test MySQL must match the RDS engine of dev, stg and prod: a move to the next LTS line lands together with the RDS engine upgrade, never alone. It waits on the Dependency Dashboard until a person ticks it as part of that upgrade. groupName null and prConcurrentLimit 5: such an update keeps a PR of its own, out of the weekly majors PR, which its approval would otherwise hold back.",
       "matchDatasources": [
         "docker"
       ],
@@ -265,7 +265,9 @@
         "major",
         "minor"
       ],
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "groupName": null,
+      "prConcurrentLimit": 5
     },
     {
       "description": "Callers pin aube-workflows to its moving major tag on purpose (the tag is the release); never replace it with a digest.",
