@@ -37,12 +37,12 @@
       "prConcurrentLimit": 0
     },
     {
-      "description": "Every major update of a repository in ONE weekly PR (owner decision 2026-12-14): one PR per major let the majors that wait for a person fill the limit of 5 open PRs, and every other major showed only on the Dependency Dashboard, which nobody reads (46 held back in 8 repositories on 2026-12-14). prConcurrentLimit 0: this PR is created whatever else is open. It also covers the majors that must move together (node and @types/node, pnpm and its action, vitest, eslint and its plugins, actions/*), which had groups of their own. A later rule wins: FlutterFire below keeps its group, a rule that needs Dependency Dashboard approval sets groupName to null (one such update would hold the whole PR for approval: Renovate takes a branch's approval from any of its updates), and a repository's own group rule still applies.",
+      "description": "Every major update of a repository in ONE weekly PR (owner decision 2026-12-14): one PR per major let the majors that wait for a person fill the limit of 5 open PRs, and every other major showed only on the Dependency Dashboard, which nobody reads (46 held back in 8 repositories on 2026-12-14). prConcurrentLimit 0: this PR is created whatever else is open. It also covers the majors that must move together (node and @types/node, pnpm and its action, vitest, eslint and its plugins, actions/*), which had groups of their own. Branch renovate/major-all (Renovate adds the major- prefix). A later rule wins: FlutterFire below keeps its group, a rule whose update needs Dependency Dashboard approval or may not auto-merge sets groupName to null (one such update would hold the whole PR: Renovate takes a branch's approval from any of its updates, and auto-merges it only when every update may), and a repository's own group rule still applies.",
       "matchUpdateTypes": [
         "major"
       ],
       "groupName": "all major dependencies",
-      "groupSlug": "all-major",
+      "groupSlug": "all",
       "prConcurrentLimit": 0
     },
     {

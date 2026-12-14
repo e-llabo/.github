@@ -281,6 +281,20 @@
       "automerge": false
     },
     {
+      "description": "An e-llabo workflow pin never auto-merges (the rule above), so its major keeps a PR of its own: in the weekly majors PR it would stop every other major of the repository from auto-merging (Renovate auto-merges a branch only when every update may).",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "e-llabo/**"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null,
+      "prConcurrentLimit": 5
+    },
+    {
       "description": "Platform Helm charts: only releases at least 7 days old, majors included. OCI charts publish no release date; they are proposed without the age check rather than never.",
       "matchManagers": [
         "helmfile",
@@ -290,7 +304,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Platform Helm charts: non-major updates in one monthly PR. Majors are left out on purpose so each opens its own PR in the weekly window (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Platform Helm charts: non-major updates in one monthly PR. Majors are left out on purpose: they join the weekly majors PR (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "helmfile",
         "helmv3"
@@ -320,7 +334,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Images pinned in Helm values: non-major updates join the monthly platform helm charts PR; each major opens its own PR in the weekly window. Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Images pinned in Helm values: non-major updates join the monthly platform helm charts PR; each major joins the weekly majors PR (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "helm-values"
       ],
@@ -341,7 +355,7 @@
       ]
     },
     {
-      "description": "Terraform providers: non-major updates in one monthly PR; the lock file hashes are regenerated with it. Each major opens its own PR in the weekly window. Replacements share the monthly schedule (Renovate never groups them).",
+      "description": "Terraform providers: non-major updates in one monthly PR; the lock file hashes are regenerated with it. Each major joins the weekly majors PR (grouping.json). Replacements share the monthly schedule (Renovate never groups them).",
       "matchManagers": [
         "terraform"
       ],
@@ -413,7 +427,7 @@
       ]
     },
     {
-      "description": "Non-major bumps of the manually checksummed tool pins share one weekly PR, so the checksum work is done in one sitting. Each major opens its own PR in the weekly window.",
+      "description": "Non-major bumps of the manually checksummed tool pins share one weekly PR, so the checksum work is done in one sitting. Each major joins the weekly majors PR (grouping.json).",
       "matchDepNames": [
         "kubectl",
         "helm",
@@ -438,6 +452,27 @@
       ],
       "groupName": "tool pins (manual checksum)",
       "groupSlug": "tool-pins",
+      "prConcurrentLimit": 5
+    },
+    {
+      "description": "A major of a manually checksummed tool keeps a PR of its own: it never auto-merges and its CI stays red until a person updates the checksums, so in the weekly majors PR it would hold every other major of the repository.",
+      "matchDepNames": [
+        "kubectl",
+        "helm",
+        "helmfile",
+        "helm-diff",
+        "kustomize",
+        "kubeconform",
+        "gitleaks",
+        "crane"
+      ],
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null,
       "prConcurrentLimit": 5
     },
     {
