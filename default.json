@@ -463,6 +463,36 @@
         "Age",
         "Confidence"
       ]
+    },
+    {
+      "description": "Gradle plugins whose build names Maven Central look it up on Google's mirror of Maven Central, Google Maven and the Gradle plugin portal instead. Maven Central answers the Mend-hosted app's shared servers with HTTP 429, which aborts the whole Renovate run of the repository (speakIn6 and 9children-godot, 2026-12-14); the mirror holds the same files, maven-metadata.xml included. Before the rule below, which no longer matches once the URLs are replaced.",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "plugin"
+      ],
+      "matchRegistryUrls": [
+        "/^https://(repo\\.maven\\.apache\\.org|repo1\\.maven\\.org)/maven2/?$/"
+      ],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://dl.google.com/android/maven2",
+        "https://plugins.gradle.org/m2"
+      ]
+    },
+    {
+      "description": "Every other Maven dependency whose build names Maven Central looks it up on Google's mirror of it and on Google Maven, never on Maven Central (see the rule above). The rule replaces the registry list, so a dependency limited to one registry by the build (exclusiveContent, such as speakIn6's JitPack SDK) keeps its own; a repository whose build adds another registry next to Maven Central for a dependency adds that registry back in its own rule.",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchRegistryUrls": [
+        "/^https://(repo\\.maven\\.apache\\.org|repo1\\.maven\\.org)/maven2/?$/"
+      ],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://dl.google.com/android/maven2"
+      ]
     }
   ]
 }
